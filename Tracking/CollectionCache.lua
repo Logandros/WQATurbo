@@ -168,12 +168,17 @@ end
 
 ---Return cached Pet Journal ownership for a companion/creature ID.
 ---@param companionID number
+---@param itemID number?
 ---@return boolean
-function WQA:IsPetOwnedByCreatureID(companionID)
+function WQA:IsPetOwnedByCreatureID(companionID, itemID)
 	local cache = self.collectionCache
 
 	if not cache.petValid then
 		self:BuildPetCollectionCache()
+	end
+
+	if itemID and not cache.petKnown[companionID] then
+		self:ResolvePetOutsideJournalFilter(companionID, itemID)
 	end
 
 	if cache.petOwned[companionID] == true then

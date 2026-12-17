@@ -1,10 +1,10 @@
 # WQA Turbo Changelog
 
-## Unreleased
+## 1.9.0
 
 ### Fixed
 - Ignore the other faction's reputations when matching rewards. Reputation toggles are shared across the profile, so Horde-only factions enabled on a Horde character no longer appear as raw `[2157]`-style rewards on Alliance characters, and vice versa.
-- Track uncollected mapped pets even when the Pet Journal is filtered (for example "Not Collected" unchecked or a search term entered), so World Quests such as Battle Bots are no longer silently skipped.
+- Track uncollected mapped pets and show their correct collection status in Settings even when Pet Journal filters hide them. This restores World Quests such as Battle Bots for players missing the pet.
 
 ## 1.8.4
 

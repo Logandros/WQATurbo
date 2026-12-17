@@ -171,17 +171,22 @@ function WQA:IsOppositeFactionReputation(factionID)
 	local lookup = self._oppositeFactionReputationIDs
 
 	if not lookup then
-		lookup = {}
 		local playerFaction = self.faction or UnitFactionGroup("player")
+		local oppositeFaction
+		if playerFaction == "Alliance" then
+			oppositeFaction = "Horde"
+		elseif playerFaction == "Horde" then
+			oppositeFaction = "Alliance"
+		else
+			return false
+		end
+
+		lookup = {}
 		local byExpansion = self.RuntimeData and self.RuntimeData.FactionIDsByExpansion or {}
 
 		for _, groups in pairs(byExpansion) do
-			for group, ids in pairs(groups) do
-				if group ~= "Neutral" and group ~= playerFaction then
-					for _, id in ipairs(ids) do
-						lookup[id] = true
-					end
-				end
+			for _, id in ipairs(groups[oppositeFaction] or {}) do
+				lookup[id] = true
 			end
 		end
 
